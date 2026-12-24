@@ -3,12 +3,7 @@ package com.voting.college_election_voting.Model;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 import org.aspectj.asm.internal.Relationship;
@@ -35,6 +30,15 @@ import org.aspectj.asm.internal.Relationship;
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor
+@Table(
+        name = "votes",
+        uniqueConstraints = {
+                @UniqueConstraint(
+                        name = "uk_voter_position",
+                        columnNames = {"voter_id", "position_id"}
+                )
+        }
+)
 public class Votes {
 
     @Id
@@ -65,7 +69,7 @@ public class Votes {
 //    Voter (1) -------- (Many) Votes
     @ManyToOne
     @JsonManagedReference
-    @JoinColumn(unique = true)
+    @JoinColumn(name = "voter_id")
     private Voters voter;
 
     public Integer getId() {
