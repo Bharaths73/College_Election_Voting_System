@@ -12,8 +12,8 @@ export const getAllVotes=async(token,num,limit="15")=>{
             result=response.data.data
         }
         result.forEach((res)=>{
-                res.candidate.ProfilePicUrl=res.candidate?.profilePicUrl ? res.candidate?.profilePicUrl : `https://api.dicebear.com/5.x/initials/svg?seed=${res.candidate?.firstname} ${res.candidate?.lastName}`
-                res.voter.ProfilePicUrl=res.voter?.profilePicUrl ? res.voter?.profilePicUrl : `https://api.dicebear.com/5.x/initials/svg?seed=${res.voter?.firstname} ${res.voter?.lastName}`
+                res.candidate.profilePicUrl=res.candidate?.profilePicUrl ? res.candidate?.profilePicUrl : `https://api.dicebear.com/5.x/initials/svg?seed=${res.candidate?.firstname} ${res.candidate?.lastName}`
+                res.voter.profilePicUrl=res.voter?.profilePicUrl ? res.voter?.profilePicUrl : `https://api.dicebear.com/5.x/initials/svg?seed=${res.voter?.firstname} ${res.voter?.lastName}`
         })
         toast.success("Fetched all votes")
     } catch (error) {
