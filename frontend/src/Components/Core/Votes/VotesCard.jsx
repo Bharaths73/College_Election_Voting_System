@@ -7,7 +7,7 @@ export default function VotesCard({collection,identity}) {
     <article className='vote-record'>
         <div className='vote-record-person vote-voter'>
             <div className='vote-record-heading'>
-                <img src={Profile} loading='lazy' alt=''/>
+                <img src={collection?.voter?.profilePicUrl} loading='lazy' alt=''/>
                 <div>
                     <span className='vote-record-role'>Name</span>
                     <h2>{collection?.voter?.firstName+" "+collection?.voter?.lastName}</h2>
@@ -33,7 +33,7 @@ export default function VotesCard({collection,identity}) {
 
         <div className='vote-record-person vote-candidate'>
             <div className='vote-record-heading'>
-                <img src={Profile} loading='lazy' alt=''/>
+                <img src={collection?.voter?.profilePicUrl} loading='lazy' alt=''/>
                 <div>
                     <span className='vote-record-role'>Name</span>
                     <h2>{collection.candidate.firstname+" "+collection.candidate.lastName}</h2>
