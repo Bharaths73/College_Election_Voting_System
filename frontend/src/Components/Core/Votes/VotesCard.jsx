@@ -33,7 +33,7 @@ export default function VotesCard({collection,identity}) {
 
         <div className='vote-record-person vote-candidate'>
             <div className='vote-record-heading'>
-                <img src={collection?.voter?.profilePicUrl} loading='lazy' alt=''/>
+                <img src={collection?.candidate?.profilePicUrl} loading='lazy' alt=''/>
                 <div>
                     <span className='vote-record-role'>Name</span>
                     <h2>{collection.candidate.firstname+" "+collection.candidate.lastName}</h2>
